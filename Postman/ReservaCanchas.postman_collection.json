@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "Reserva Canchas API - PRÁCTICA CALIFICADA 01",
+    "_postman_id": "12345678-abcd-efgh-ijkl-1234567890ab",
+    "description": "Colección completa para probar los endpoints de Canchas y Reservas - Sistema de Reservas de Canchas Deportivas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Canchas",
+      "item": [
+        {
+          "name": "GET - Obtener todas las canchas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Canchas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Canchas"]
+            },
+            "description": "Obtiene la lista completa de canchas deportivas disponibles"
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Obtener cancha por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Canchas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Canchas", "1"]
+            },
+            "description": "Obtiene los detalles de una cancha específica por su ID"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear nueva cancha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cancha de Fútbol Principal\",\n  \"tipo\": \"Fútbol 11\",\n  \"ubicacion\": \"Zona Norte - Campo A\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5231/api/Canchas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Canchas"]
+            },
+            "description": "Crea una nueva cancha deportiva en el sistema"
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Actualizar cancha",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Cancha de Fútbol Principal Renovada\",\n  \"tipo\": \"Fútbol 11\",\n  \"ubicacion\": \"Zona Norte - Campo A1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5231/api/Canchas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Canchas", "1"]
+            },
+            "description": "Actualiza la información de una cancha existente"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - Eliminar cancha",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Canchas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Canchas", "1"]
+            },
+            "description": "Elimina una cancha del sistema"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints para gestionar canchas deportivas (Controlador autogenerado - sin Repository)"
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "GET - Obtener todas las reservas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Reservas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Reservas"]
+            },
+            "description": "Obtiene la lista completa de reservas con información de las canchas asociadas"
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Obtener reserva por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Reservas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Reservas", "1"]
+            },
+            "description": "Obtiene los detalles de una reserva específica por su ID"
+          },
+          "response": []
+        },
+        {
+          "name": "POST - Crear nueva reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2024-12-25T00:00:00\",\n  \"horaInicio\": \"10:00:00\",\n  \"horaFin\": \"11:30:00\",\n  \"clienteNombre\": \"Juan Pérez García\",\n  \"canchaId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5231/api/Reservas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Reservas"]
+            },
+            "description": "Crea una nueva reserva de cancha deportiva. IMPORTANTE: canchaId debe ser entre 1 y 6"
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Actualizar reserva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"fecha\": \"2024-12-25T00:00:00\",\n  \"horaInicio\": \"14:00:00\",\n  \"horaFin\": \"15:30:00\",\n  \"clienteNombre\": \"Juan Pérez García Actualizado\",\n  \"canchaId\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5231/api/Reservas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Reservas", "1"]
+            },
+            "description": "Actualiza la información de una reserva existente. IMPORTANTE: canchaId debe ser entre 1 y 6"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - Eliminar reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5231/api/Reservas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5231",
+              "path": ["api", "Reservas", "1"]
+            },
+            "description": "Elimina una reserva del sistema"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints para gestionar reservas (Controlador con Repository Pattern e Interface)"
+    }
+  ]
+}
